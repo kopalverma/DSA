@@ -1,22 +1,23 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        if (s.length() <= 1) return s.length();
+        HashMap<Character, Integer> map = new HashMap<>();
+        int left = 0;
+        int best = 0;
 
-        int k = 0;
-        Queue<Character> q = new LinkedList<>();
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
 
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-
-            while (q.contains(c)) {
-                q.remove();
+            if (map.containsKey(ch) && map.get(ch) >= left) {
+                left = map.get(ch) + 1;
             }
 
-            q.add(c);
-            int size = q.size();
-            k = Math.max(k, size);
-        }
+            map.put(ch, right);
 
-        return k;
+            int length = right - left + 1;
+            if (length > best) {
+                best = length;
+            }
+        }
+        return best;
     }
 }
